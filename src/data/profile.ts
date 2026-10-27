@@ -89,7 +89,7 @@ export const TALKS: TimelineEntry[] = [
     place: "MangaloreFOSS, Niveus Solutions, Udupi",
     period: "Feb 2026",
     detail:
-      "A session on running your own Gitea: Docker deployment, customization, repository mirroring, and why you might want your Git infrastructure on a box you control.",
+      "A session on running your own Gitea: Docker deployment, customization, repository mirroring, and why you might want your Git infrastructure on a box you control. 50+ attendees.",
   },
   {
     title: "Linux 101",
@@ -103,18 +103,34 @@ export const TALKS: TimelineEntry[] = [
     place: "SJEC",
     period: "May 2025",
     detail:
-      "A first Blender workshop for first-years. We modelled a ninja blade, put modifiers on it, and animated it.",
+      "A first Blender workshop for first-years. We modelled a ninja blade, put modifiers on it, and animated it. 50+ students.",
   },
   {
     title: "CS50x Puzzle Day SJEC",
     place: "SJEC",
     period: "Apr 2025",
     detail:
-      "Built and ran an ARG in the style of Harvard's CS50x Puzzle Day: a multi-stage puzzle that taught cryptography by making people use it.",
+      "Built and ran an ARG in the style of Harvard's CS50x Puzzle Day: a multi-stage puzzle that taught cryptography by making people use it. 70+ participants.",
   },
 ];
 
 export const ACHIEVEMENTS: TimelineEntry[] = [
+  {
+    title: "Winner, Coastal Intelligence Track, Singularity Hackathon 2026",
+    place: "Singularity Hackathon",
+    period: "2026",
+    kind: "award",
+    detail:
+      "Built SHROOMCAST, a flood-risk forecasting and response tool for South Florida.",
+  },
+  {
+    title: "Winner of Project Based Learning",
+    place: "SJEC",
+    period: "2026",
+    kind: "award",
+    detail:
+      "Won with WADR, a search engine for documents shared in WhatsApp chats.",
+  },
   {
     title: "Lead Organizer for HackToFuture 4.0",
     place: "SJEC",
@@ -144,4 +160,5 @@ export const ACHIEVEMENTS: TimelineEntry[] = [
 export const POSITIONS: TimelineEntry[] = [
   { title: "Vice President", place: "The Sceptix Club", period: "2025 - Present", detail: "" },
   { title: "Member", place: "The Sceptix Club", period: "2023 - 2024", detail: "" },
+  { title: "Secretary, IT Club", place: "St. Aloysius High School", period: "2019 - 2021", detail: "" },
 ];

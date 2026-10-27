@@ -68,11 +68,10 @@ export interface TimelineEntry {
 
 export const EDUCATION: TimelineEntry[] = [
   {
-    title: "B.E. in Computer Engineering",
+    title: "B.E. in Computer Science and Data Science",
     place: "St Joseph Engineering College, Mangalore",
     period: "2023 - 2027",
-    detail:
-      "Computer Science and Data Science stream.",
+    detail: "",
   },
   {
     title: "Pre University",
@@ -159,6 +158,7 @@ export const ACHIEVEMENTS: TimelineEntry[] = [
 
 export const POSITIONS: TimelineEntry[] = [
   { title: "Vice President", place: "The Sceptix Club", period: "2025 - Present", detail: "" },
+  { title: "SPOC, Smart India Hackathon", place: "SJEC", period: "2025", detail: "Coordinated 180+ participants across problem statements." },
   { title: "Member", place: "The Sceptix Club", period: "2023 - 2024", detail: "" },
   { title: "Secretary, IT Club", place: "St. Aloysius High School", period: "2019 - 2021", detail: "" },
 ];

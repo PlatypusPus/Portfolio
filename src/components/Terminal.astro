@@ -36,6 +36,7 @@ const OUTPUT: Record<string, Line[]> = {
       ["contact", "how to reach me"],
       ["resume", "open the PDF"],
       ["curl", "read this site from your own terminal"],
+      ["pwd", "which page you are on"],
       ["clear", "wipe the screen"],
       ["exit", "close the terminal"],
     ].map(([c, d]) => L(`  ${pad(c, 12)}${d}`)),
@@ -119,7 +120,7 @@ const ROUTES: Record<string, string> = {
 <section class="term-win" id="term-win" aria-label="Interactive terminal" hidden>
   <header class="tw-head">
     <span class="tw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="tw-title">{IDENTITY.handle}@{IDENTITY.host}: ~</span>
+    <span class="tw-title" id="term-title" data-host={`${IDENTITY.handle}@${IDENTITY.host}`}>{IDENTITY.handle}@{IDENTITY.host}: ~</span>
     <button type="button" class="tw-close" id="term-close" aria-label="Close terminal">&#215;</button>
   </header>
 
@@ -162,6 +163,19 @@ const ROUTES: Record<string, string> = {
 
     const history = [];
     let hIndex = -1;
+
+    // "/about" -> "~/about", "/" -> "~". Shown in the title bar and by `pwd`.
+    const cwd = () => "~" + location.pathname.replace(/\/+$/, "");
+    const title = document.getElementById("term-title");
+    const syncTitle = () => {
+      if (title) title.textContent = title.dataset.host + ": " + cwd();
+    };
+    syncTitle();
+    document.addEventListener("astro:page-load", () => {
+      syncTitle();
+      // an open session hears about the move, like a shell prompt would
+      if (out.childElementCount) write([{ t: "now in " + cwd(), c: "dim" }]);
+    });
 
     const write = (lines) => {
       for (const line of lines) {
@@ -261,7 +275,15 @@ const ROUTES: Record<string, string> = {
         const target = ROUTES[arg.replace(/^\/+|\/+$/g, "")];
         if (target) {
           write([{ t: "opening " + target + " ...", c: "dim" }]);
-          setTimeout(function () { location.href = target; }, 250);
+          // A clicked link goes through ClientRouter, so the persisted terminal
+          // (and its scrollback) survives; location.href would reload the page.
+          setTimeout(function () {
+            const a = document.createElement("a");
+            a.href = target;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }, 250);
         } else {
           write([{ t: "cd: no such directory: " + (arg || "?"), c: "err" }]);
         }
@@ -271,6 +293,11 @@ const ROUTES: Record<string, string> = {
       if (c === "resume") {
         write([{ t: "opening resume.pdf ...", c: "dim" }]);
         window.open(RESUME, "_blank", "noopener");
+        return;
+      }
+
+      if (c === "pwd") {
+        write([{ t: cwd(), c: "green" }]);
         return;
       }
 

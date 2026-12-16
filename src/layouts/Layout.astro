@@ -101,11 +101,13 @@ const NAV = [
     <ClientRouter />
 
     <script is:inline>
-      document.documentElement.classList.add("js");
       // The boot overlay is server-rendered on every page, so after a client-side
       // navigation it would flash back over the new page. Marking <html> before
       // paint keeps it hidden for the rest of the session.
+      // `js` lives here too: ClientRouter replaces <html>'s classes on every
+      // swap, and losing it hid the terminal launcher after the first navigation.
       const markBooted = () => {
+        document.documentElement.classList.add("js");
         try {
           if (sessionStorage.getItem("booted")) {
             document.documentElement.classList.add("booted");
@@ -590,6 +592,11 @@ const NAV = [
       linear-gradient(rgb(var(--accent-rgb) / var(--grid)) 1px, transparent 1px),
       linear-gradient(90deg, rgb(var(--accent-rgb) / var(--grid)) 1px, transparent 1px);
     background-size: 28px 28px;
+    /* Tile from the content edge, not the border: padding is fluid, so with the
+       default origin the grid's first column drifted relative to content and ran
+       a few px beside the highlights timeline rail, reading as a double line.
+       Still fills the padding (clip stays border-box). */
+    background-origin: content-box;
   }
 
   .panel-label {

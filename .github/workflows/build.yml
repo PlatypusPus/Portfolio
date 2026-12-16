@@ -1,0 +1,27 @@
+# Cloudflare Pages deploys from git on its own; this only fails a push/PR
+# whose build is broken, and checks the sitemap never lists a redirecting URL.
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx astro build
+      # Every sitemap URL must map to a prerendered file or an SSR route, never
+      # a dir/index.html (Pages 308s those to a trailing slash, which Google won't index).
+      - name: sitemap has no redirecting URLs
+        run: |
+          for p in $(sed -n 's#.*<loc>https://shov.in\([^<]*\)</loc>.*#\1#p' dist/sitemap.xml); do
+            case "$p" in */) continue;; esac
+            if [ -d "dist$p" ]; then echo "::error::$p would 308 to $p/"; exit 1; fi
+          done

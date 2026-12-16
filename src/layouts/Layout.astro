@@ -27,7 +27,8 @@ const {
 // Astro.site is set in astro.config.mjs; falling back to the request origin keeps
 // this correct on preview deployments and in dev.
 const origin = Astro.site ?? new URL(Astro.url.origin);
-const canonical = new URL(Astro.url.pathname, origin);
+// build.format:'file' makes prerendered pathnames end in .html; the live URL doesn't.
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ""), origin);
 const ogImage = new URL(image, origin);
 
 // Structured data, built from the same profile.ts every other surface reads, so

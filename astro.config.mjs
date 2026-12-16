@@ -42,7 +42,13 @@ export default defineConfig({
 
   // Lighthouse flagged both stylesheets as render-blocking. They are ~5KB per
   // page, which is cheaper to inline than to spend two round trips fetching.
-  build: { inlineStylesheets: 'always' },
+  build: { inlineStylesheets: 'always', format: 'file' },
+
+  // Sitemap and canonicals use slash-less URLs. With the default directory
+  // format, Cloudflare Pages 308'd /about -> /about/, so every sitemap entry
+  // was a redirect and Google refused to index it. format:'file' emits
+  // about.html, which Pages serves at /about directly.
+  trailingSlash: 'never',
 
   // On-demand rendering so middleware runs in production. about/projects/privacy/404
   // opt back into prerendering (`export const prerender = true`) and ship as static

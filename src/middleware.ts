@@ -20,6 +20,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   const response = await next();
 
+  // public/_headers covers static files only; this covers the SSR routes.
+  if (import.meta.env.PROD) {
+    response.headers.set('strict-transport-security', 'max-age=31536000');
+  }
+
   // With output:'server' every page is a function. These pages are static in
   // practice, so let the CDN serve them and keep the function for cache misses.
   //
